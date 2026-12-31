@@ -19,14 +19,14 @@
     "largura": 800,
     "altura": 260,
     "margem": 32,
-    "faixa": "onda"
+    "faixa": "barra"
   },
   "tipografia": {
     "nome": {
       "peso": "bold",
       "tamanho": 24,
       "cor": "marca",
-      "caixaAlta": true
+      "caixaAlta": false
     },
     "cargo": {
       "peso": "semibold",

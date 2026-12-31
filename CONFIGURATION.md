@@ -122,8 +122,8 @@ transparent margin; crop it first.
 
 | Value | What it draws |
 |---|---|
-| `onda` | Two sine waves in the brand color. This is the default |
-| `barra` | A straight 6 px band |
+| `onda` | Two sine waves in the brand color. Used when the setting is absent |
+| `barra` | A straight 6 px band, used by the Waguri preset |
 | `nenhuma` | Nothing; the content moves up |
 
 **`sociais[].rede`** accepts `site`, `instagram` and `linkedin`. The icons are

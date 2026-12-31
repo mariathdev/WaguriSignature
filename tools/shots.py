@@ -21,13 +21,13 @@ from playwright.sync_api import sync_playwright
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "docs" / "telas"
 
-DESKTOP = {"width": 1280, "height": 900}
+DESKTOP = {"width": 1060, "height": 690}
 CELULAR = {"width": 390, "height": 844}
 
 EXEMPLO = {
     "nome": "Ana Souza",
-    "cargo": "Desenvolvedora",
-    "email": "ana.souza@waguri.dev",
+    "cargo": "Designer",
+    "email": "ana@example.com",
     "telefone": "+55 (21) 99999-9999",
 }
 
@@ -54,7 +54,7 @@ def salvar(pagina, nome: str, **kwargs) -> None:
     pagina.screenshot(path=temporario, **kwargs)
 
     with Image.open(temporario) as imagem:
-        imagem.convert("RGB").save(DESTINO / f"{nome}.webp", "WEBP", quality=88, method=6)
+        imagem.convert("RGB").save(DESTINO / f"{nome}.webp", "WEBP", lossless=True)
     temporario.unlink()
 
 
@@ -70,7 +70,7 @@ def main() -> int:
     servidor = subprocess.Popen(
         ["node", "app/server.js"],
         cwd=RAIZ,
-        env={**os.environ, "PORT": str(porta)},
+        env={**os.environ, "PORT": str(porta), "HOST": "127.0.0.1", "PYTHON": sys.executable, "BRAND": "waguri"},
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -83,11 +83,15 @@ def main() -> int:
             navegador = p.chromium.launch()
 
             # Desktop: o formulário vazio e, depois, com a prévia gerada.
-            pagina = navegador.new_page(viewport=DESKTOP, device_scale_factor=2)
+            pagina = navegador.new_page(viewport=DESKTOP, color_scheme="light")
             pagina.goto(base, wait_until="networkidle")
             pagina.wait_for_timeout(400)
             salvar(pagina, "01-formulario")
 
+            pagina.click("#help-button")
+            salvar(pagina, "04-ajuda")
+            pagina.click("#editor-button")
+            pagina.click("#theme")
             preencher(pagina)
             pagina.click("#btn-gerar")
             pagina.wait_for_selector("#previa:not([hidden])", timeout=20_000)
@@ -95,7 +99,7 @@ def main() -> int:
             salvar(pagina, "02-previa", full_page=True)
 
             # Celular: a mesma tela, com a prévia.
-            movel = navegador.new_page(viewport=CELULAR, device_scale_factor=2)
+            movel = navegador.new_page(viewport=CELULAR, color_scheme="light")
             movel.goto(base, wait_until="networkidle")
             preencher(movel)
             movel.click("#btn-gerar")

@@ -6,256 +6,219 @@
 <title>Waguri Signature · Gerador de assinaturas</title>
 <link rel="icon" href="/assets/favicon.ico">
 <style>
-  /* As cores chegam da marca, em tempo de execução. Os valores aqui são só o
-     que a página mostra enquanto /api/marca não respondeu. */
-  :root {
-    --marca: #1C1C1C;
-    --texto: #1C1C1C;
-    --suave: #5F5F63;
-    --linha: #DEDEDE;
-    --fundo: #FFFFFF;
-    --papel: #FCFCFC;
-    --raio: 14px;
-    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-
-@font-face { font-family: Inter; src: url("/Inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-.developer-credit {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 clamp(12px, 3vw, 32px) 12px;
+@font-face {
+  font-family: Inter;
+  src: url("/Inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
-.developer-credit a {
+
+:root {
+  color-scheme: light;
+  --marca: #1c1c1c;
+  --texto: #1c1c1c;
+  --suave: #68686c;
+  --linha: #eaeaea;
+  --panel: #fff;
+  --sidebar: #fafafa;
+  --active: #eaeaea;
+  --field: #f3f3f3;
+  --paper: #fff;
+  --danger: #b62828;
+  --focus: #1e86fc;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --marca: #f5f5f5;
+  --texto: #f5f5f5;
+  --suave: #aaa;
+  --linha: #2d2d2d;
+  --panel: #161616;
+  --sidebar: #0e0e0e;
+  --active: #262626;
+  --field: #222;
+  --paper: #151515;
+  --danger: #ff9494;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+body {
+  font: 14px/1.5 Inter, system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: clamp(200px, 21vw, 252px) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 4px;
-  color: var(--credit-ink, #5f5f63);
-  font-size: 12px;
-  text-decoration: none;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 99px;
 }
+button:disabled { opacity: .55; cursor: wait; }
+button:hover { background: var(--field); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+svg { flex: none; width: 18px; height: 18px; }
+aside {
+  background: var(--sidebar);
+  border-right: 1px solid var(--linha);
+  padding: 22px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.brand { display: flex; align-items: center; gap: 9px; padding: 0 10px; min-height: 32px; overflow-wrap: anywhere; font-weight: 600; }
+.brand img { object-fit: contain; max-width: 100%; height: 26px; }
+[data-theme="dark"] .brand img.default { filter: invert(1); }
+[data-theme="dark"] .brand img:not(.default) { background: white; border-radius: 6px; padding: 3px; }
+nav { display: grid; gap: 4px; }
+aside button { width: 100%; min-height: 39px; padding: 8px 12px; justify-content: start; border-radius: 10px; text-align: left; }
+aside button[aria-pressed="true"] { background: var(--active); }
+#theme { margin-top: auto; color: var(--suave); }
+#theme:hover { color: var(--texto); }
+main { display: flex; flex-direction: column; min-width: 0; }
+.content { margin: 0 auto; width: min(100% - 72px, 612px); padding: clamp(40px, 9vh, 98px) 0 28px; flex: 1; }
+h1 { font-size: 21px; line-height: 1.3; font-weight: 550; letter-spacing: -.035em; }
+.subtitle { color: var(--suave); font-size: 13px; margin: 6px 0 0; }
+h2 { margin: 26px 14px 8px; font-size: 14px; font-weight: 400; color: var(--suave); }
+.group { border: 1px solid var(--linha); border-radius: 15px; padding: 0 15px; }
+.row { display: grid; grid-template-columns: minmax(135px, 38%) minmax(0, 1fr); align-items: center; padding: 11px 0; gap: 0 12px; }
+.row + .row, .tip + .tip { border-top: 1px solid var(--linha); }
+label span { color: var(--suave); font-size: 12px; }
+input, select {
+  border: 1px solid var(--linha);
+  border-radius: 9px;
+  background: var(--field);
+  width: 100%;
+  min-width: 0;
+  padding: 8px 11px;
+  height: 38px;
+}
+input::placeholder { color: var(--suave); }
+input[aria-invalid="true"] { border-color: var(--danger); }
+.error { color: var(--danger); font-size: 12px; grid-column: 2; padding-top: 6px; }
+.actions { display: flex; align-items: center; justify-content: flex-end; margin-top: 18px; }
+.primary { background: var(--marca); color: var(--paper); padding: 9px 18px; font-weight: 500; min-height: 38px; }
+.primary:hover { background: var(--marca); opacity: .88; }
+.tip { padding: 15px 0; }
+.tip strong { font-weight: 500; }
+.tip p { margin-top: 4px; font-size: 13px; color: var(--suave); }
+#help .group { margin-top: 24px; }
+.developer-credit { display: flex; justify-content: flex-end; padding: 0 clamp(12px, 3vw, 32px) 12px; }
+.developer-credit a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 4px; color: var(--suave); font-size: 12px; text-decoration: none; }
 .developer-credit img { opacity: .72; }
 .developer-credit a:hover .developer-credit-name,
 .developer-credit a:focus-visible .developer-credit-name { text-decoration: underline; }
 @media (max-width: 720px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  aside { border: 0; border-bottom: 1px solid var(--linha); display: grid; grid-template-columns: 1fr auto; padding: 10px 16px; gap: 8px; }
+  .brand { padding: 0 4px; }
+  #theme { grid-column: 2; grid-row: 1; width: 44px; height: 44px; justify-content: center; }
+  #theme span { display: none; }
+  nav { grid-column: 1 / -1; grid-template-columns: auto auto; }
+  nav button { justify-content: center; min-height: 44px; }
+  .content { width: min(100% - 36px, 580px); padding: 28px 0; }
   .developer-credit { justify-content: center; }
   .developer-credit a { min-height: 44px; }
+  .primary, input, select { min-height: 44px; }
+  input, select { font-size: 16px; }
 }
-  * { box-sizing: border-box; }
+@media (max-width: 510px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .error { grid-column: 1; padding: 0; }
+  .primary { width: 100%; }
+  h2 { margin-top: 20px; }
+}
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 24px 16px;
-    font-family: var(--sans);
-    color: var(--texto);
-    background: var(--papel);
-  }
-
-  .cartao {
-    width: min(940px, 100%);
-    background: var(--fundo);
-    border: 1px solid var(--linha);
-    border-radius: 24px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
-    overflow: hidden;
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 22px 28px;
-    border-bottom: 1px solid var(--linha);
-  }
-  header img { height: 30px; width: auto; }
-  header p { margin: 0; font-size: 13px; color: var(--suave); }
-
-  form { padding: 26px 28px 8px; }
-
-  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
-  .largo { grid-column: 1 / -1; }
-
-  label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .02em;
-    text-transform: uppercase;
-    color: var(--suave);
-    margin-bottom: 6px;
-  }
-  label span { text-transform: none; font-weight: 400; letter-spacing: 0; }
-
-  input, select {
-    width: 100%;
-    padding: 11px 13px;
-    font: inherit;
-    font-size: 14px;
-    color: var(--texto);
-    background: var(--fundo);
-    border: 1px solid var(--linha);
-    border-radius: 16px;
-    outline: none;
-    transition: border-color .15s, box-shadow .15s;
-  }
-  input:focus, select:focus {
-    border-color: var(--marca);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--marca) 18%, transparent);
-  }
-  input[aria-invalid="true"] { border-color: #DC2626; }
-
-  .erro-campo {
-    display: none;
-    margin: 5px 0 0;
-    font-size: 12px;
-    color: #DC2626;
-  }
-  input[aria-invalid="true"] + .erro-campo { display: block; }
-
-  .acoes {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-    padding: 20px 28px 26px;
-  }
-
-  button {
-    font: inherit;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 12px 22px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: filter .15s, transform .05s;
-  }
-  button:active { transform: translateY(1px); }
-  button[disabled] { opacity: .5; cursor: not-allowed; }
-
-  .principal { background: var(--marca); color: #fff; }
-  .principal:not([disabled]):hover { filter: brightness(1.08); }
-
-  .secundario { background: transparent; color: var(--marca); border-color: var(--linha); }
-  .secundario:not([disabled]):hover { border-color: var(--marca); }
-
-  .previa {
-    margin: 0;
-    padding: 22px 28px 28px;
-    border-top: 1px solid var(--linha);
-    background: var(--papel);
-  }
-  .previa h2 {
-    margin: 0 0 12px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .02em;
-    text-transform: uppercase;
-    color: var(--suave);
-  }
-  .previa img {
-    display: block;
-    width: 100%;
-    height: auto;
-    background: #fff;
-    border: 1px solid var(--linha);
-    border-radius: var(--raio);
-  }
-  .previa[hidden] { display: none; }
-
-  .aviso {
-    margin: 0 28px 18px;
-    padding: 11px 14px;
-    font-size: 13px;
-    border-radius: 16px;
-    background: #FEF2F2;
-    color: #991B1B;
-    border: 1px solid #FECACA;
-  }
-  .aviso[hidden] { display: none; }
-
-  footer {
-    padding: 16px 28px 22px;
-    font-size: 12px;
-    color: var(--suave);
-    text-align: center;
-    border-top: 1px solid var(--linha);
-  }
-  footer a { color: var(--marca); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-
-  @media (max-width: 620px) {
-    .grade { grid-template-columns: 1fr; }
-    header { flex-direction: column; align-items: flex-start; gap: 8px; }
-  }
-  footer .developer-credit { padding: 12px 0 0; }
-  .cartao { min-width: 0; }
-  body { grid-template-columns: minmax(0, 1fr); }
+:root:not([data-theme="dark"]) { --marca: var(--brand-color, #1c1c1c); --texto: var(--brand-ink, #1c1c1c); --suave: var(--brand-muted, #68686c); --linha: var(--brand-line, #eaeaea); }
+.error { display: none; }
+input[aria-invalid="true"] ~ .error { display: block; }
+#aviso { color: var(--danger); margin: 18px 0; }
+#imagem { display: block; width: 100%; margin-top: 12px; border: 1px solid var(--linha); border-radius: 14px; }
+.preview-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; }
+.preview-actions h2 { margin: 0 14px; }
+#btn-baixar { background: var(--field); min-height: 38px; padding: 8px 16px; }
+#btn-baixar:hover { background: var(--active); }
+@media (max-width: 720px) { #btn-baixar { min-height: 44px; } }
 </style>
 </head>
 <body>
-
-<main class="cartao">
-  <header>
-    <img id="logo" src="" alt="" hidden>
-    <p id="titulo">Gerador de assinaturas</p>
-  </header>
-
-  <p class="aviso" id="aviso" role="alert" hidden></p>
-
-  <form id="form" novalidate>
-    <div class="grade">
-      <div class="largo" id="campo-perfil" hidden>
-        <label for="perfil">Perfil</label>
-        <select id="perfil" name="perfil"></select>
+<aside>
+  <div class="brand"><img id="logo" alt="" hidden><span id="titulo">Assinaturas</span></div>
+  <nav aria-label="Seções">
+    <button id="editor-button" aria-pressed="true" aria-controls="editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 8 6a2 2 0 0 0 2 0l8-6"/></svg>Assinatura</button>
+    <button id="help-button" aria-pressed="false" aria-controls="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></svg>Como usar</button>
+  </nav>
+  <button id="theme" aria-label="Tema escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Tema escuro</span></button>
+</aside>
+<main>
+  <div class="content">
+    <section id="editor">
+      <h1 tabindex="-1">Assinatura de e-mail</h1>
+      <p class="subtitle">Preencha seus dados como devem aparecer na assinatura.</p>
+      <p id="aviso" role="alert" hidden></p>
+      <form method="post" id="form" novalidate>
+        <h2>Perfil</h2>
+        <div class="group">
+          <div class="row" id="campo-perfil" hidden>
+            <label for="perfil">Modelo</label>
+            <select id="perfil" name="perfil"></select>
+          </div>
+          <div class="row">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" maxlength="60" autocomplete="name" aria-describedby="nomeError" required>
+            <p class="error" id="nomeError">Informe seu nome.</p>
+          </div>
+          <div class="row">
+            <label for="cargo">Cargo</label>
+            <input id="cargo" name="cargo" list="cargos" maxlength="60" autocomplete="organization-title" aria-describedby="cargoError" required>
+            <datalist id="cargos"></datalist>
+            <p class="error" id="cargoError">Informe seu cargo.</p>
+          </div>
+        </div>
+        <h2>Contato</h2>
+        <div class="group">
+          <div class="row">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="emailError" required>
+            <p class="error" id="emailError">Informe um e-mail válido.</p>
+          </div>
+          <div class="row">
+            <label for="telefone">Telefone <span id="rotulo-telefone">(opcional)</span></label>
+            <input id="telefone" name="telefone" type="tel" inputmode="tel" maxlength="24" placeholder="+55 (21) 99999-9999" autocomplete="tel" aria-describedby="telefoneError">
+            <p class="error" id="telefoneError">Informe um telefone válido.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary" id="btn-gerar">Gerar assinatura</button>
+        </div>
+      </form>
+      <section id="previa" aria-label="Prévia da assinatura" hidden>
+        <div class="preview-actions">
+          <h2>Prévia</h2>
+          <button type="button" id="btn-baixar" disabled>Baixar PNG</button>
+        </div>
+        <img id="imagem" alt="Assinatura gerada">
+      </section>
+    </section>
+    <section id="help" hidden>
+      <h1 tabindex="-1">Como usar</h1>
+      <div class="group">
+        <div class="tip"><strong>1. Gere sua assinatura</strong><p>Informe seus dados, escolha Gerar assinatura e confira a prévia. Se precisar corrigir algo, edite os campos e gere a imagem novamente.</p></div>
+        <div class="tip"><strong>2. Baixe o PNG</strong><p>Salve o arquivo no computador. Os dados de contato fazem parte da imagem.</p></div>
+        <div class="tip"><strong>3. Insira a imagem no e-mail</strong><p>Nas configurações do seu aplicativo de e-mail, abra Assinaturas e insira o PNG. Envie uma mensagem de teste para conferir o tamanho.</p></div>
       </div>
-
-      <div class="largo">
-        <label for="nome">Nome completo</label>
-        <input id="nome" name="nome" maxlength="60" autocomplete="name" required>
-        <p class="erro-campo">Informe o nome como ele deve sair na assinatura.</p>
-      </div>
-
-      <div>
-        <label for="cargo">Cargo</label>
-        <input id="cargo" name="cargo" list="cargos" maxlength="60" required>
-        <datalist id="cargos"></datalist>
-        <p class="erro-campo">Informe o cargo.</p>
-      </div>
-
-      <div>
-        <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" maxlength="120" autocomplete="email" required>
-        <p class="erro-campo">Informe um e-mail válido.</p>
-      </div>
-
-      <div class="largo">
-        <label for="telefone">Telefone <span id="rotulo-telefone">(opcional)</span></label>
-        <input id="telefone" name="telefone" type="tel" inputmode="tel" maxlength="24"
-               placeholder="+55 (21) 99999-9999" autocomplete="tel">
-        <p class="erro-campo">Telefone inválido.</p>
-      </div>
-    </div>
-
-    <div class="acoes">
-      <button type="submit" class="principal" id="btn-gerar">Gerar assinatura</button>
-      <button type="button" class="secundario" id="btn-baixar" disabled>Baixar PNG</button>
-    </div>
-  </form>
-
-  <section class="previa" id="previa" hidden>
-    <h2>Prévia</h2>
-    <img id="imagem" alt="Prévia da assinatura gerada">
-  </section>
-
+    </section>
+  </div>
   <footer>
-    Gerado localmente. Nada é enviado para fora desta máquina.
     <div class="developer-credit">
       <a href="https://waguri.dev/" target="_blank" rel="noopener noreferrer">
         <img src="/brand/waguri-mark.svg" width="15" height="17" alt="" >
@@ -264,8 +227,43 @@
     </div>
   </footer>
 </main>
-
 <script>
+(() => {
+  const theme = document.getElementById('theme');
+  const root = document.documentElement;
+  function paint(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    const label = dark ? 'Tema claro' : 'Tema escuro';
+    theme.setAttribute('aria-label', label);
+    theme.querySelector('span').textContent = label;
+    theme.querySelector('svg').innerHTML = dark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>'
+      : '<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/>';
+  }
+  let saved;
+  try {
+    saved = localStorage.getItem('theme');
+  } catch {}
+  paint(saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+  theme.addEventListener('click', () => {
+    paint(root.dataset.theme !== 'dark');
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch {}
+  });
+  const tabs = [...document.querySelectorAll('nav button')];
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      for (const button of tabs) {
+        const section = document.getElementById(button.getAttribute('aria-controls'));
+        button.setAttribute('aria-pressed', button === tab);
+        section.hidden = button !== tab;
+      }
+      document.getElementById(tab.getAttribute('aria-controls')).querySelector('h1').focus();
+    });
+  }
+})();
+
 (() => {
   const $ = (id) => document.getElementById(id);
   const form = $('form');
@@ -289,23 +287,27 @@
   function aplicar(dados) {
     marca = dados;
     document.title = `Assinaturas · ${dados.nome}`;
-    $('titulo').textContent = `Assinaturas · ${dados.nome}`;
+    $('titulo').textContent = dados.nome;
 
     const raiz = document.documentElement.style;
     const cores = dados.cores || {};
-    if (cores.marca) raiz.setProperty('--marca', cores.marca);
-    if (cores.texto) raiz.setProperty('--texto', cores.texto);
-    if (cores.textoSuave) raiz.setProperty('--suave', cores.textoSuave);
-    if (cores.linha) raiz.setProperty('--linha', cores.linha);
+    if (cores.marca) raiz.setProperty('--brand-color', cores.marca);
+    if (cores.texto) raiz.setProperty('--brand-ink', cores.texto);
+    if (cores.textoSuave) raiz.setProperty('--brand-muted', cores.textoSuave);
+    if (cores.linha) raiz.setProperty('--brand-line', cores.linha);
 
     const logo = $('logo');
     logo.src = `/brands/${dados.id}/logo.png`;
     logo.alt = dados.nome;
+    logo.classList.toggle('default', dados.id === 'waguri');
     logo.hidden = false;
-    logo.onerror = () => { logo.hidden = true; };
+    $('titulo').hidden = true;
+    logo.onerror = () => {
+      logo.hidden = true;
+      $('titulo').hidden = false;
+    };
 
-    $('cargos').innerHTML = (dados.cargos || [])
-      .map((c) => `<option value="${c.replace(/"/g, '&quot;')}">`).join('');
+    $('cargos').replaceChildren(...(dados.cargos || []).map((cargo) => new Option(cargo, cargo)));
 
     if (dados.dominioEmail) $('email').placeholder = `nome@${dados.dominioEmail}`;
 
@@ -317,22 +319,29 @@
     // O seletor de perfil só aparece quando há mais de um.
     const perfis = dados.perfis || [];
     if (perfis.length > 1) {
-      $('perfil').innerHTML = perfis
-        .map((p) => `<option value="${p.id}">${p.nome}${p.descricao ? ' — ' + p.descricao : ''}</option>`)
-        .join('');
+      $('perfil').replaceChildren(
+        ...perfis.map((p) => new Option(p.descricao ? `${p.nome} — ${p.descricao}` : p.nome, p.id)),
+      );
       $('campo-perfil').hidden = false;
     }
   }
 
   function validarCampo(campo) {
     const vazio = !campo.value.trim();
-    const invalido = campo.required && vazio ? true
-      : campo.type === 'email' && campo.value && !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(campo.value);
+    const invalido =
+      campo.required && vazio
+        ? true
+        : campo.type === 'email' && campo.value && !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(campo.value);
     campo.setAttribute('aria-invalid', invalido ? 'true' : 'false');
     return !invalido;
   }
 
+  let revision = 0;
   form.addEventListener('input', (evento) => {
+    revision++;
+    previa.hidden = true;
+    btnBaixar.disabled = true;
+    mostrarAviso('');
     if (evento.target.matches('input')) evento.target.setAttribute('aria-invalid', 'false');
   });
 
@@ -341,7 +350,11 @@
     mostrarAviso('');
 
     const campos = [...form.querySelectorAll('input[required], input[type=email]')];
-    if (campos.map(validarCampo).includes(false)) return;
+    if (campos.map(validarCampo).includes(false)) {
+      form.querySelector('[aria-invalid="true"]').focus();
+      return;
+    }
+    const submitted = revision;
 
     const corpo = new URLSearchParams({
       marca: marca?.id || idMarca,
@@ -359,15 +372,17 @@
       const resposta = await fetch('/api/assinatura', { method: 'POST', body: corpo });
       if (!resposta.ok) throw new Error(await resposta.text());
 
+      const png = await resposta.blob();
+      if (submitted !== revision) return;
       if (urlAtual) URL.revokeObjectURL(urlAtual);
-      urlAtual = URL.createObjectURL(await resposta.blob());
+      urlAtual = URL.createObjectURL(png);
 
+      imagem.onload = () => previa.scrollIntoView({ block: 'nearest' });
       imagem.src = urlAtual;
       previa.hidden = false;
       btnBaixar.disabled = false;
-      previa.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (erro) {
-      mostrarAviso(erro.message || 'Não foi possível gerar a assinatura.');
+      if (submitted === revision) mostrarAviso(erro.message || 'Não foi possível gerar a assinatura.');
     } finally {
       btnGerar.disabled = false;
       btnGerar.textContent = 'Gerar assinatura';

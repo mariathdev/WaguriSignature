@@ -1,229 +1,78 @@
-<div align="center">
+<h1 align="center">
+  <img src="docs/images/banner.svg" width="100%" alt="Waguri Signature">
+</h1>
 
-<img src="docs/brand/banner.svg" alt="Waguri Signature email signature generator" width="100%">
+<p align="center">
+  <strong>Turn a name, job title and contact details into a branded email signature.</strong>
+</p>
 
-An email signature generator your team runs on its own.
-Each person fills in four fields and downloads the PNG; nobody opens Photoshop.
+<p align="center">
+  <a href="#getting-started">Get started</a> ·
+  <a href="#interface-tour">Interface tour</a> ·
+  <a href="#command-line">Command line</a> ·
+  <a href="#how-it-fits-together">Architecture</a> ·
+  <a href="#docs">Guides</a>
+</p>
 
-[![License](https://img.shields.io/badge/license-MIT-1C1C1C)](LICENSE.md) ![Tests](https://img.shields.io/badge/tests-43%20passing-0F7A42) ![Stack](https://img.shields.io/badge/Python%203.10+-Node%2018+-1C1C1C) ![Dependencies](https://img.shields.io/badge/dependencies-2-49494D)
+When a teammate joins, they can fill in a short form and download a PNG ready for their email client. The team maintains the logo, colors, typography and shared contact details in one brand folder. The browser and command line use the same renderer.
 
-[The screens](#the-screens) · [How it works](#how-it-works) · [Running it](#running-it) · [Configure your brand](CONFIGURATION.md) · [License](#license)
+[![A generated Waguri signature in the desktop editor with dark mode enabled](docs/telas/02-previa.webp)](docs/telas/02-previa.webp)
 
-</div>
+## Getting started
 
----
+From the repository root, use Node.js 18 or later and Python 3.10 or later. On macOS or Linux, run the following in one terminal.
 
-## What this is
-
-Every company that standardizes its email signature ends up in the same place: a
-`.psd` on the drive, a ticket to the design team for every new hire, and three
-different versions in circulation at once.
-
-Here the signature is **drawn by code** from a configuration file. New people
-fill in name, job title, email and phone, and get the finished PNG. Whoever owns
-the brand edits a JSON file and swaps the logo — and everyone's signature
-changes with it.
-
-The repository ships with the **Waguri** brand as a working example. It is
-the model to copy, not something to delete.
-
-<div align="center">
-<a href="docs/telas/02-previa.webp"><img src="docs/telas/02-previa.webp" alt="The completed Waguri Signature form and the PNG generated from the sample details" width="100%"></a>
-</div>
-
----
-
-## How it works
-
-There is no image template. The signature is composed from scratch on every
-request, and that is what makes it configurable:
-
-```
-brands/yourcompany/brand.json    colors, typography, social links, profiles
-brands/yourcompany/logo.png      the logo, and nothing else
-         │
-         ▼
-  app/brand.py       validates and resolves: color becomes RGB, path becomes absolute
-         │
-         ▼
-  app/render.py      stacks the blocks and draws with Pillow
-         │
-         ▼
-  assinatura.png     800×260, ~40 kB
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+npm ci
+python -m pip install -r requirements.txt
+HOST=127.0.0.1 npm start
 ```
 
-### Three decisions worth recording
+Open [the editor](http://127.0.0.1:3000). The Waguri preset is included. For a guided startup, use [SignatureGeneratorRun.bat](SignatureGeneratorRun.bat) on Windows or run `bash SignatureGeneratorRun.sh` on macOS or Linux.
 
-**No flattened template.** The previous version opened a finished PNG, painted
-white rectangles over the data of whoever had posed as the example, and rewrote
-the text on top. It worked, at two costs: switching clients meant an image
-editor and a fresh set of coordinates, and the PNG carried a real person's name,
-email and phone into the repository. Drawing from scratch solves both at once.
+1. Enter your full name, role and email address. Phone is optional.
+2. Choose **Gerar assinatura** and review the spelling and line breaks in the preview. Editing a field clears the old preview, so generate it again after a correction.
+3. Choose **Baixar PNG**. Insert the image in your email client's signature settings, then send yourself a test message.
 
-**Height is a floor, not a ceiling.** A long name shrinks to 85% and, if it
-still does not fit, wraps onto two lines — and the image grows to accommodate
-it. Truncating is not an option: it is a person's name. There is a test
-measuring that nothing is drawn outside the visible area, because Pillow clips
-silently.
+Contact details are pixels in the PNG. Add a plain-text alternative or clickable links in your email client if recipients need to copy the details or follow a link.
 
-**Social icons are drawn as strokes**, not loaded from an icon font. The
-previous version used Font Awesome over a CDN, which resolves in HTML and never
-reaches Pillow — and an email signature needs the image, not the page. It is
-~40 lines of geometry, and the project needs no network access to generate.
+## Interface tour
 
----
+| [![Profile and contact fields](docs/telas/01-formulario.webp)](docs/telas/01-formulario.webp) | [![Instructions for saving and inserting the signature](docs/telas/04-ajuda.webp)](docs/telas/04-ajuda.webp) |
+| --- | --- |
+| **Assinatura** groups the person's details separately from contact information. Brands with multiple profiles also show a profile selector. | **Como usar** walks through generating, downloading and placing the PNG in an email. Return to the editor to continue. |
 
-## The screens
+On [a phone](docs/telas/03-celular.webp), the preview sits below the form. The theme toggle changes the editor. The exported image keeps the colors defined by the brand.
 
-The desktop form starts with four fields. On a phone, the same form and generated preview stack in one column. Select either screenshot to see it at full size.
+## Command line
 
-<table>
-<tr>
-<td width="72%" valign="top"><a href="docs/telas/01-formulario.webp"><img src="docs/telas/01-formulario.webp" alt="Enter a name, job title, email and optional phone number" width="100%"></a><br><sub><b>Desktop</b> · Enter a name, job title, email and optional phone number</sub></td>
-<td width="28%" valign="top"><a href="docs/telas/03-celular.webp"><img src="docs/telas/03-celular.webp" alt="Check the result and download the PNG" width="100%"></a><br><sub><b>Mobile</b> · Check the result and download the PNG</sub></td>
-</tr>
-</table>
+To generate a signature without starting the web server, activate the Python environment above and run the following from the project root.
 
-The screenshots use sample contact details. Run `python tools/shots.py` to start the local server and capture the interface in Chromium.
-
-The interface paints itself with the colors of the loaded brand. Changing
-`cores.marca` in the JSON changes the signature **and** the page.
-
----
-
-## Running it
-
-You need **Python 3.10+** and **Node 18+**.
-
-```bash
-npm run setup          # installs the dependencies on both sides
-npm start              # http://localhost:3000
+```sh
+python -m app.cli --listar
+python -m app.cli --marca waguri --nome "Ana Souza" --cargo Designer \
+  --email ana@example.com --saida ana.png
 ```
 
-On Windows, `SignatureGeneratorRun.bat` does both steps and opens the browser.
-On Linux and macOS, `./SignatureGeneratorRun.sh`.
+Open `ana.png` to inspect the result. Use `--telefone` to add a number or `--perfil` to choose a profile. Without `--saida` the CLI writes PNG bytes to standard output.
 
-### Without starting a server
+## How it fits together
 
-The command line generates directly, which is useful for batches from a CSV:
+| Component | Responsibility |
+| --- | --- |
+| [Browser editor](app/public/index.html) | Loads the selected brand, gathers details and downloads the same image shown in the preview. |
+| [Express server](app/server.js) | Serves the UI, lists brands at `GET /api/marcas`, provides settings at `GET /api/marca` and calls Python for `POST /api/assinatura`. |
+| [Brand loader](app/brand.py) and [renderer](app/render.py) | Read the selected preset and use Pillow to lay out text, artwork and contact details. |
+| [CLI](app/cli.py) | Runs that rendering path directly for scripts and one-off exports. |
 
-```bash
-python -m app.cli --nome "Ana Souza" --cargo "Desenvolvedora" \
-  --email "ana.souza@waguri.dev" --telefone "+55 (21) 99999-9999" \
-  --saida ana.png
-```
+The browser sends contact details to the running server. The example above binds it to loopback. By default `HOST` is `0.0.0.0` and `PORT` is `3000`. Set `PYTHON` to the interpreter in your virtual environment if the server cannot find Pillow.
 
-```bash
-python -m app.cli --listar        # the installed brands
-```
+## Docs
 
-### The tests
+- [Configure a brand](CONFIGURATION.md) covers logos, colors, profiles, job titles and social icons. Start with the [Waguri preset](brands/waguri/brand.json), copy its folder under `brands/` and give it a new name.
+- **Try a second brand** by opening `/?marca=yourcompany` after creating `brands/yourcompany/`. Set `BRAND=yourcompany` when starting the server to make it the default.
+- **Check your changes** with `npm test` while the virtual environment is active. The [test suite](tests/) exercises the Python implementation. To refresh the documentation images, follow the instructions in [tools/shots.py](tools/shots.py).
 
-```bash
-npm test               # 43 tests, all offline
-```
-
-They cover what the configuration accepts and rejects, and the properties of the
-drawing: the contracted size, ink staying inside the usable area, text not
-spilling into the neighboring column.
-
----
-
-## Configure your brand
-
-The step by step is in **[CONFIGURATION.md](CONFIGURATION.md)**. The short
-version:
-
-```bash
-mkdir brands/yourcompany
-cp brands/waguri/brand.json brands/yourcompany/brand.json
-cp your-logo.png brands/yourcompany/logo.png
-# edit the JSON: name, colors, social links
-BRAND=yourcompany npm start
-```
-
-What you can change without touching code:
-
-| | |
-|---|---|
-| **Colors** | One brand color paints the name, icons, tagline, banner strip — and the interface |
-| **Logo** | A PNG and the desired height; width follows the aspect ratio |
-| **Typography** | Weight, size and color of each field |
-| **Top strip** | `onda`, `barra` or `nenhuma` |
-| **Social links** | Website, Instagram, LinkedIn — or none |
-| **Profiles** | Color and logo variations within the same brand |
-| **Job titles** | The list that becomes suggestions in the form |
-
-Invalid configuration is rejected with the field named (`cores.marca: 'roxo' não
-é hexadecimal de seis dígitos`), not with a Python traceback.
-
----
-
-## Under the hood
-
-```
-app/
-  brand.py         reads and validates brand.json; returns resolved values
-  render.py        the drawing: strip, logo, three text columns, icons
-  cli.py           command line, and what the server calls
-  server.js        Express: serves the interface and exposes /api
-  public/          the interface, HTML with no framework
-brands/
-  waguri/     the example brand
-assets/fonts/      Manrope (SIL Open Font License)
-tests/             43 tests
-tools/shots.py     the screenshots in this README
-docs/              banner and screens
-```
-
-The server does not know how to draw: it validates the input and calls the CLI.
-That way the layout lives in one place, instead of having a Python version and a
-JavaScript version to keep in agreement.
-
-### Architecture choices
-
-| Decision | Why |
-|---|---|
-| **Pillow, not a headless browser** | A Chromium to draw 800×260 costs ~400 MB and a few seconds of startup. Pillow does it in ~200 ms with one dependency |
-| **Python draws, Node serves** | Each does what it is already good at. The price is one subprocess per request — irrelevant at this scale |
-| **The font ships with the repository** | A signature that depends on a system font comes out different on every machine. Manrope is OFL: it can be redistributed |
-| **No database** | Nothing is stored. What a person types becomes an image and goes away |
-| **Interface without a framework** | A four-field form does not justify a build step. It is HTML served directly |
-
----
-
-## Known gaps
-
-- **The preview is the final image.** There is no interactive editing: to adjust,
-  change the field and generate again.
-- **Three social networks.** `site`, `instagram` and `linkedin` have their own
-  icon; anything else gets the globe. Adding one means writing the geometry in
-  `_icone_social`.
-- **No HTML output.** The signature is a PNG. An HTML version with clickable
-  links would be better in some email clients, and does not exist yet.
-- **One layout only.** Columns, order and positions are fixed; what changes is
-  color, typography, logo and content. A second arrangement would take code.
-
----
-
-## License
-
-**MIT.** See [LICENSE.md](LICENSE.md). Use, modify and distribute it, including
-commercially.
-
-The license covers the code. The **Waguri** brand — the name, the logo and
-the files in `brands/waguri/` — is not included: when you use this project,
-replace it with your own. Manrope has its own license, the
-[SIL OFL](assets/fonts/OFL.txt), which permits redistribution.
-
----
-
-<div align="center">
-
-<img src="docs/brand/mark.png" alt="" width="52">
-
-Built by [Waguri](https://waguri.dev)
-
-Need something like this at your company? [waguri.dev](https://waguri.dev/)
-
-</div>
+[MIT license](LICENSE.md) · [Waguri](https://waguri.dev)
