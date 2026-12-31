@@ -1,5 +1,5 @@
 {
-  "name": "mailsignaturegen",
+  "name": "waguri-signature",
   "version": "3.0.0",
   "description": "Gerador de assinaturas de e-mail em PNG, configurável por marca",
   "license": "MIT",

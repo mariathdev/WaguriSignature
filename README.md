@@ -20,6 +20,11 @@ When a teammate joins, they can fill in a short form and download a PNG ready fo
 
 ## Getting started
 
+```sh
+git clone https://github.com/mariathdev/WaguriSignature.git
+cd WaguriSignature
+```
+
 From the repository root, use Node.js 18 or later and Python 3.10 or later. On macOS or Linux, run the following in one terminal.
 
 ```sh

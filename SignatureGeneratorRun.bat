@@ -2,7 +2,7 @@
 title Gerador de Assinaturas
 
 echo ==========================================
-echo    MailSignatureGen
+echo    Waguri Signature
 echo ==========================================
 echo.
 

@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "=========================================="
-echo "   MailSignatureGen"
+echo "   Waguri Signature"
 echo "=========================================="
 echo
 
