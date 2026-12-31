@@ -1,6 +1,6 @@
 # MIT License
 
-**Copyright © 2026 NerdResolve**
+**Copyright © 2026 Matheus Tavares Mariath Vianna**
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
@@ -23,8 +23,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## What the license does not cover
 
-**The NerdResolve brand.** The name, the logo and the files in
-`brands/nerdresolve/` belong to NerdResolve and ship with the repository as a
+**The Waguri brand.** The name, the logo and the files in
+`brands/waguri/` belong to Matheus Tavares Mariath Vianna and ship with the repository as a
 configuration example. When you use this project, replace them with your own
 brand.
 
