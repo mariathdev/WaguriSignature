@@ -9,7 +9,7 @@ Switching clients means creating a folder, and nothing more.
 
 ```
 brands/
-  nerdresolve/          the brand that ships with the repository, as an example
+  waguri/          the brand that ships with the repository, as an example
     brand.json
     logo.png
   yourcompany/          yours
@@ -38,7 +38,7 @@ deployment operation, not a day-to-day one.
 
 ```bash
 mkdir brands/yourcompany
-cp brands/nerdresolve/brand.json brands/yourcompany/brand.json
+cp brands/waguri/brand.json brands/yourcompany/brand.json
 cp path/to/your-logo.png brands/yourcompany/logo.png
 ```
 
@@ -58,11 +58,11 @@ The whole file, commented field by field:
   "dominioEmail": "yourcompany.com",  // placeholder for the email field
 
   "cores": {
-    "marca":      "#7C3AED",          // name, icons, tagline and the strip
-    "texto":      "#1E1B2E",          // the job title
-    "textoSuave": "#6B7280",          // email and phone
+    "marca":      "#1C1C1C",          // name, icons, tagline and the strip
+    "texto":      "#1C1C1C",          // the job title
+    "textoSuave": "#5F5F63",          // email and phone
     "fundo":      "#FFFFFF",
-    "linha":      "#E5E7EB"           // the rule beside the tagline
+    "linha":      "#DEDEDE"           // the rule beside the tagline
   },
 
   "logo": {
@@ -219,7 +219,7 @@ Python traceback. The messages below are what it prints, verbatim:
 
 | Message | What happened |
 |---|---|
-| `cores.marca: 'roxo' não é hexadecimal de seis dígitos` | Use `#7C3AED`; color names and `rgb()` are not accepted |
+| `cores.marca: 'roxo' não é hexadecimal de seis dígitos` | Use `#1C1C1C`; color names and `rgb()` are not accepted |
 | `logo.arquivo: não encontrado em …` | The path is relative to the brand folder |
 | `perfis[0]: falta o campo 'id'` | Every profile needs an `id` |
 | `tipografia.nome.cor: 'roxinho' não é uma cor declarada` | The color has to exist in `cores` |

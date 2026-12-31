@@ -20,7 +20,7 @@ const DIR_MARCAS = path.join(RAIZ, 'brands');
 
 const PORTA = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
-const MARCA_PADRAO = process.env.BRAND || 'nerdresolve';
+const MARCA_PADRAO = process.env.BRAND || 'waguri';
 const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 
 const LIMITES = { nome: 60, cargo: 60, email: 120, telefone: 24 };

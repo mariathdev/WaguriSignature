@@ -1,0 +1,77 @@
+{
+  "$schema": "../brand.schema.json",
+  "id": "waguri",
+  "nome": "Waguri",
+  "site": "waguri.dev",
+  "dominioEmail": "waguri.dev",
+  "cores": {
+    "marca": "#1C1C1C",
+    "texto": "#1C1C1C",
+    "textoSuave": "#5F5F63",
+    "fundo": "#FFFFFF",
+    "linha": "#DEDEDE"
+  },
+  "logo": {
+    "arquivo": "logo.png",
+    "altura": 26
+  },
+  "assinatura": {
+    "largura": 800,
+    "altura": 260,
+    "margem": 32,
+    "faixa": "onda"
+  },
+  "tipografia": {
+    "nome": {
+      "peso": "bold",
+      "tamanho": 24,
+      "cor": "marca",
+      "caixaAlta": true
+    },
+    "cargo": {
+      "peso": "semibold",
+      "tamanho": 15,
+      "cor": "texto"
+    },
+    "contato": {
+      "peso": "regular",
+      "tamanho": 14,
+      "cor": "textoSuave"
+    },
+    "slogan": {
+      "peso": "semibold",
+      "tamanho": 13,
+      "cor": "marca"
+    }
+  },
+  "slogan": "Agentes de IA do backlog à entrega.",
+  "sociais": [
+    {
+      "rede": "site",
+      "handle": "waguri.dev",
+      "url": "https://waguri.dev"
+    }
+  ],
+  "perfis": [
+    {
+      "id": "padrao",
+      "nome": "Waguri",
+      "descricao": "Assinatura institucional"
+    }
+  ],
+  "cargos": [
+    "Desenvolvedor",
+    "Desenvolvedora",
+    "Designer",
+    "Analista de Suporte",
+    "Gerente de Projetos",
+    "Comercial",
+    "Financeiro",
+    "Diretor",
+    "Diretora"
+  ],
+  "telefone": {
+    "obrigatorio": false,
+    "formato": "+55 (##) #####-####"
+  }
+}

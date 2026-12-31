@@ -126,7 +126,7 @@ class TestFaixa:
 
 def test_a_marca_do_repositorio_carrega():
     """A marca que acompanha o projeto precisa estar sempre válida."""
-    marca = brand.carregar("nerdresolve")
-    assert marca.nome == "NerdResolve"
-    assert marca.cores["marca"] == (124, 58, 237)
+    marca = brand.carregar("waguri")
+    assert marca.nome == "Waguri"
+    assert marca.cores["marca"] == (28, 28, 28)
     assert marca.logo and marca.logo.exists()

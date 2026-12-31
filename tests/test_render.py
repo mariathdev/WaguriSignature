@@ -16,14 +16,14 @@ from app import brand, render
 DADOS = render.Dados(
     nome="Ana Souza",
     cargo="Desenvolvedora",
-    email="ana.souza@nerdresolve.com",
+    email="ana.souza@waguri.dev",
     telefone="+55 (21) 99999-9999",
 )
 
 
 @pytest.fixture(scope="module")
 def marca():
-    return brand.carregar("nerdresolve")
+    return brand.carregar("waguri")
 
 
 @pytest.fixture(scope="module")
@@ -106,7 +106,7 @@ class TestTextoLongo:
     LONGO = render.Dados(
         nome="Maria Fernanda Albuquerque do Nascimento Silva",
         cargo="Coordenadora de Comunicação Institucional e Marketing",
-        email="maria.fernanda.albuquerque@nerdresolve.com",
+        email="maria.fernanda.albuquerque@waguri.dev",
         telefone="+55 (21) 99999-9999",
     )
 

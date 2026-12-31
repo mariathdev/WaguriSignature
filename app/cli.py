@@ -3,8 +3,8 @@
 Gera uma assinatura sem subir o servidor. É o que o `server.js` chama, e também
 o caminho para gerar em lote a partir de uma planilha exportada em CSV.
 
-    python -m app.cli --marca nerdresolve --nome "Ana Souza" \
-        --cargo "Desenvolvedora" --email ana@nerdresolve.com --saida ana.png
+    python -m app.cli --marca waguri --nome "Ana Souza" \
+        --cargo "Desenvolvedora" --email ana@waguri.dev --saida ana.png
 
 Sem `--saida`, o PNG vai para a saída padrão, que é como o servidor consome.
 """
@@ -27,7 +27,7 @@ def montar_parser() -> argparse.ArgumentParser:
         prog="python -m app.cli",
         description="Gera uma assinatura de e-mail em PNG a partir de uma marca configurada.",
     )
-    p.add_argument("--marca", default="nerdresolve", help="id da pasta em brands/ (padrão: nerdresolve)")
+    p.add_argument("--marca", default="waguri", help="id da pasta em brands/ (padrão: waguri)")
     p.add_argument("--perfil", default=None, help="id do perfil dentro da marca (padrão: o primeiro)")
     p.add_argument("--nome", required=True, help="nome completo")
     p.add_argument("--cargo", required=True, help="cargo ou setor")

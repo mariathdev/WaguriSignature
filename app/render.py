@@ -294,8 +294,7 @@ def desenhar(marca: Marca, dados: Dados, perfil: Perfil | None = None) -> Image.
     # linhas empurra o conteúdo para baixo, e cortar a última rede social seria
     # pior do que devolver uma imagem alguns pixels mais alta.
     altura_final = max(marca.altura, round(base_conteudo / e + marca.margem * 0.75))
-    if altura_final > marca.altura:
-        imagem = imagem.crop((0, 0, largura, altura_final * e))
+    imagem = imagem.crop((0, 0, largura, altura_final * e))
 
     return imagem.resize((marca.largura, altura_final), Image.LANCZOS)
 

@@ -27,7 +27,7 @@ CELULAR = {"width": 390, "height": 844}
 EXEMPLO = {
     "nome": "Ana Souza",
     "cargo": "Desenvolvedora",
-    "email": "ana.souza@nerdresolve.com",
+    "email": "ana.souza@waguri.dev",
     "telefone": "+55 (21) 99999-9999",
 }
 

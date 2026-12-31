@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/brand/banner.svg" alt="MailSignatureGen: brand-configurable email signature generator" width="100%">
+<img src="docs/brand/banner.svg" alt="Waguri Signature email signature generator" width="100%">
 
 An email signature generator your team runs on its own.
 Each person fills in four fields and downloads the PNG; nobody opens Photoshop.
 
-[![License](https://img.shields.io/badge/license-MIT-7C3AED)](LICENSE.md) ![Tests](https://img.shields.io/badge/tests-43%20passing-A78BFA) ![Stack](https://img.shields.io/badge/Python%203.10+-Node%2018+-1B1035) ![Dependencies](https://img.shields.io/badge/dependencies-2-5B21B6)
+[![License](https://img.shields.io/badge/license-MIT-1C1C1C)](LICENSE.md) ![Tests](https://img.shields.io/badge/tests-43%20passing-0F7A42) ![Stack](https://img.shields.io/badge/Python%203.10+-Node%2018+-1C1C1C) ![Dependencies](https://img.shields.io/badge/dependencies-2-49494D)
 
 [The screens](#the-screens) · [How it works](#how-it-works) · [Running it](#running-it) · [Configure your brand](CONFIGURATION.md) · [License](#license)
 
@@ -24,11 +24,11 @@ fill in name, job title, email and phone, and get the finished PNG. Whoever owns
 the brand edits a JSON file and swaps the logo — and everyone's signature
 changes with it.
 
-The repository ships with the **NerdResolve** brand as a working example. It is
+The repository ships with the **Waguri** brand as a working example. It is
 the model to copy, not something to delete.
 
 <div align="center">
-<img src="docs/telas/02-previa.webp" alt="The interface with a generated signature" width="88%">
+<a href="docs/telas/02-previa.webp"><img src="docs/telas/02-previa.webp" alt="The completed Waguri Signature form and the PNG generated from the sample details" width="100%"></a>
 </div>
 
 ---
@@ -75,19 +75,16 @@ reaches Pillow — and an email signature needs the image, not the page. It is
 
 ## The screens
 
+The desktop form starts with four fields. On a phone, the same form and generated preview stack in one column. Select either screenshot to see it at full size.
+
 <table>
 <tr>
-<td width="50%"><a href="docs/telas/01-formulario.webp"><img src="docs/telas/01-formulario.webp" alt="The form"></a><br><sub><b>Form</b> · four fields, and the job title offers suggestions</sub></td>
-<td width="50%"><a href="docs/telas/02-previa.webp"><img src="docs/telas/02-previa.webp" alt="The signature preview"></a><br><sub><b>Preview</b> · the final image, before downloading</sub></td>
+<td width="72%" valign="top"><a href="docs/telas/01-formulario.webp"><img src="docs/telas/01-formulario.webp" alt="Enter a name, job title, email and optional phone number" width="100%"></a><br><sub><b>Desktop</b> · Enter a name, job title, email and optional phone number</sub></td>
+<td width="28%" valign="top"><a href="docs/telas/03-celular.webp"><img src="docs/telas/03-celular.webp" alt="Check the result and download the PNG" width="100%"></a><br><sub><b>Mobile</b> · Check the result and download the PNG</sub></td>
 </tr>
 </table>
 
-<div align="center">
-<a href="docs/telas/03-celular.webp"><img src="docs/telas/03-celular.webp" alt="The interface on a phone" width="30%"></a><br><sub><b>On a phone</b> · the same screen, in one column</sub>
-</div>
-
-> These are not mockups: it is the running application. `python tools/shots.py`
-> starts the server, opens each screen in Chromium and saves what appears.
+The screenshots use sample contact details. Run `python tools/shots.py` to start the local server and capture the interface in Chromium.
 
 The interface paints itself with the colors of the loaded brand. Changing
 `cores.marca` in the JSON changes the signature **and** the page.
@@ -112,7 +109,7 @@ The command line generates directly, which is useful for batches from a CSV:
 
 ```bash
 python -m app.cli --nome "Ana Souza" --cargo "Desenvolvedora" \
-  --email "ana.souza@nerdresolve.com" --telefone "+55 (21) 99999-9999" \
+  --email "ana.souza@waguri.dev" --telefone "+55 (21) 99999-9999" \
   --saida ana.png
 ```
 
@@ -139,7 +136,7 @@ version:
 
 ```bash
 mkdir brands/yourcompany
-cp brands/nerdresolve/brand.json brands/yourcompany/brand.json
+cp brands/waguri/brand.json brands/yourcompany/brand.json
 cp your-logo.png brands/yourcompany/logo.png
 # edit the JSON: name, colors, social links
 BRAND=yourcompany npm start
@@ -172,7 +169,7 @@ app/
   server.js        Express: serves the interface and exposes /api
   public/          the interface, HTML with no framework
 brands/
-  nerdresolve/     the example brand
+  waguri/     the example brand
 assets/fonts/      Manrope (SIL Open Font License)
 tests/             43 tests
 tools/shots.py     the screenshots in this README
@@ -214,8 +211,8 @@ JavaScript version to keep in agreement.
 **MIT.** See [LICENSE.md](LICENSE.md). Use, modify and distribute it, including
 commercially.
 
-The license covers the code. The **NerdResolve** brand — the name, the logo and
-the files in `brands/nerdresolve/` — is not included: when you use this project,
+The license covers the code. The **Waguri** brand — the name, the logo and
+the files in `brands/waguri/` — is not included: when you use this project,
 replace it with your own. Manrope has its own license, the
 [SIL OFL](assets/fonts/OFL.txt), which permits redistribution.
 
@@ -225,8 +222,8 @@ replace it with your own. Manrope has its own license, the
 
 <img src="docs/brand/mark.png" alt="" width="52">
 
-Built by [NerdResolve](https://nerdresolve.com)
+Built by [Waguri](https://waguri.dev)
 
-Need something like this at your company? **contact@nerdresolve.com**
+Need something like this at your company? [waguri.dev](https://waguri.dev/)
 
 </div>
