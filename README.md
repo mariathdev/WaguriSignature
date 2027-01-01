@@ -3,38 +3,38 @@
 </h1>
 
 <p align="center">
-  <strong>Turn a name, job title and contact details into a branded email signature.</strong>
+  <strong>Crie assinaturas de e-mail com o nome, o cargo, os contatos e a identidade visual da empresa.</strong>
 </p>
 
 <p align="center">
-  <a href="#getting-started">Get started</a> ·
-  <a href="#interface-tour">Interface tour</a> ·
-  <a href="#command-line">Command line</a> ·
-  <a href="#how-it-fits-together">Architecture</a> ·
-  <a href="#docs">Guides</a>
+  <a href="#primeiros-passos">Primeiros passos</a> ·
+  <a href="#interface">Interface</a> ·
+  <a href="#linha-de-comando">Linha de comando</a> ·
+  <a href="#arquitetura">Arquitetura</a> ·
+  <a href="#guias">Guias</a>
 </p>
 
-When a teammate joins, they can fill in a short form and download a PNG ready for their email client. The team maintains the logo, colors, typography and shared contact details in one brand folder. The browser and command line use the same renderer.
+Quem entra na equipe pode preencher um formulário curto e baixar uma imagem PNG pronta para usar no e-mail. A equipe mantém logotipo, cores, fontes e contatos compartilhados em uma pasta por marca. O navegador e a linha de comando usam o mesmo gerador.
 
-[![A generated Waguri signature in the desktop editor with dark mode enabled](docs/telas/02-previa.webp)](docs/telas/02-previa.webp)
+[![Assinatura da Waguri gerada no editor para computador em modo escuro](docs/telas/02-previa.webp)](docs/telas/02-previa.webp)
 
 <details>
-<summary>Change the brand</summary>
+<summary>Como trocar a marca</summary>
 
-Start with the brand settings, then follow the renderer to see how the signature becomes a PNG.
+Consulte a configuração da marca e veja como o gerador produz a imagem da assinatura.
 
-[Brand settings](app/brand.py) · [PNG renderer](app/render.py)
+[Configuração da marca](app/brand.py) · [Gerador de PNG](app/render.py)
 
 </details>
 
-## Getting started
+## Primeiros passos
 
 ```sh
 git clone https://github.com/mariathdev/WaguriSignature.git
 cd WaguriSignature
 ```
 
-From the repository root, use Node.js 18 or later and Python 3.10 or later. On macOS or Linux, run the following in one terminal.
+Use Node.js 18 ou superior e Python 3.10 ou superior. No macOS ou Linux, execute os comandos abaixo no mesmo terminal, a partir da raiz do repositório.
 
 ```sh
 python3 -m venv .venv
@@ -44,25 +44,25 @@ python -m pip install -r requirements.txt
 HOST=127.0.0.1 npm start
 ```
 
-Open [the editor](http://127.0.0.1:3000). The Waguri preset is included. For a guided startup, use [SignatureGeneratorRun.bat](SignatureGeneratorRun.bat) on Windows or run `bash SignatureGeneratorRun.sh` on macOS or Linux.
+Abra [o editor](http://127.0.0.1:3000). A configuração da Waguri já vem incluída. Se preferir a inicialização guiada, use [SignatureGeneratorRun.bat](SignatureGeneratorRun.bat) no Windows ou execute `bash SignatureGeneratorRun.sh` no macOS ou Linux.
 
-1. Enter your full name, role and email address. Phone is optional.
-2. Choose **Gerar assinatura** and review the spelling and line breaks in the preview. Editing a field clears the old preview, so generate it again after a correction.
-3. Choose **Baixar PNG**. Insert the image in your email client's signature settings, then send yourself a test message.
+1. Informe seu nome completo, cargo e e-mail. O telefone é opcional.
+2. Selecione **Gerar assinatura** e confira a grafia e as quebras de linha na prévia. Se editar um campo, a prévia anterior desaparece. Gere a assinatura novamente após a correção.
+3. Selecione **Baixar PNG**. Insira a imagem nas configurações de assinatura do seu aplicativo de e-mail e envie uma mensagem de teste para você.
 
-Contact details are pixels in the PNG. Add a plain-text alternative or clickable links in your email client if recipients need to copy the details or follow a link.
+Os contatos fazem parte da imagem. Para que o destinatário possa copiar os dados ou abrir um endereço, adicione também uma versão em texto ou links clicáveis no aplicativo de e-mail.
 
-## Interface tour
+## Interface
 
-| [![Profile and contact fields](docs/telas/01-formulario.webp)](docs/telas/01-formulario.webp) | [![Instructions for saving and inserting the signature](docs/telas/04-ajuda.webp)](docs/telas/04-ajuda.webp) |
+| [![Campos de perfil e contato](docs/telas/01-formulario.webp)](docs/telas/01-formulario.webp) | [![Instruções para salvar a imagem e inserir a assinatura](docs/telas/04-ajuda.webp)](docs/telas/04-ajuda.webp) |
 | --- | --- |
-| **Assinatura** groups the person's details separately from contact information. Brands with multiple profiles also show a profile selector. | **Como usar** walks through generating, downloading and placing the PNG in an email. Return to the editor to continue. |
+| **Assinatura** separa os dados pessoais das informações de contato. Quando a marca tem vários perfis, você pode escolher qual usar. | **Como usar** explica como gerar, baixar e inserir o PNG no e-mail. Volte ao editor para continuar. |
 
-On [a phone](docs/telas/03-celular.webp), the preview sits below the form. The theme toggle changes the editor. The exported image keeps the colors defined by the brand.
+No [celular](docs/telas/03-celular.webp), a prévia aparece abaixo do formulário. A troca de tema afeta apenas o editor. A imagem exportada mantém as cores da marca.
 
-## Command line
+## Linha de comando
 
-To generate a signature without starting the web server, activate the Python environment above and run the following from the project root.
+Para gerar uma assinatura sem iniciar o servidor web, ative o ambiente virtual do Python e execute os comandos abaixo na raiz do projeto.
 
 ```sh
 python -m app.cli --listar
@@ -70,25 +70,25 @@ python -m app.cli --marca waguri --nome "Ana Souza" --cargo Designer \
   --email ana@example.com --saida ana.png
 ```
 
-Open `ana.png` to inspect the result. Use `--telefone` to add a number or `--perfil` to choose a profile. Without `--saida` the CLI writes PNG bytes to standard output.
+Abra `ana.png` para conferir o resultado. Use `--telefone` para adicionar um número ou `--perfil` para escolher um perfil. Se você omitir `--saida`, o programa envia os bytes da imagem PNG para a saída padrão.
 
-## How it fits together
+## Arquitetura
 
-| Component | Responsibility |
+| Componente | Função |
 | --- | --- |
-| [Browser editor](app/public/index.html) | Loads the selected brand, gathers details and downloads the same image shown in the preview. |
-| [Express server](app/server.js) | Serves the UI, lists brands at `GET /api/marcas`, provides settings at `GET /api/marca` and calls Python for `POST /api/assinatura`. |
-| [Brand loader](app/brand.py) and [renderer](app/render.py) | Read the selected preset and use Pillow to lay out text, artwork and contact details. |
-| [CLI](app/cli.py) | Runs that rendering path directly for scripts and one-off exports. |
+| [Editor no navegador](app/public/index.html) | Carrega a marca escolhida, coleta os dados e baixa a mesma imagem exibida na prévia. |
+| [Servidor Express](app/server.js) | Exibe a interface, lista as marcas em `GET /api/marcas`, fornece as configurações em `GET /api/marca` e chama o Python em `POST /api/assinatura`. |
+| [Carregador de marca](app/brand.py) e [gerador de imagem](app/render.py) | Leem a configuração escolhida e usam o Pillow para posicionar textos, elementos gráficos e contatos. |
+| [Linha de comando](app/cli.py) | Executa o gerador diretamente para uso em scripts ou exportações avulsas. |
 
-The browser sends contact details to the running server. The example above binds it to loopback. By default `HOST` is `0.0.0.0` and `PORT` is `3000`. Set `PYTHON` to the interpreter in your virtual environment if the server cannot find Pillow.
+O navegador envia os dados de contato ao servidor. O exemplo acima limita o acesso à própria máquina. Por padrão, `HOST` vale `0.0.0.0` e `PORT` vale `3000`. Se o servidor não encontrar o Pillow, defina `PYTHON` com o caminho do interpretador do ambiente virtual.
 
-## Docs
+## Guias
 
-- [Configure a brand](CONFIGURATION.md) covers logos, colors, profiles, job titles and social icons. Start with the [Waguri preset](brands/waguri/brand.json), copy its folder under `brands/` and give it a new name.
-- **Try a second brand** by opening `/?marca=yourcompany` after creating `brands/yourcompany/`. Set `BRAND=yourcompany` when starting the server to make it the default.
-- **Check your changes** with `npm test` while the virtual environment is active. The [test suite](tests/) exercises the Python implementation. To refresh the documentation images, follow the instructions in [tools/shots.py](tools/shots.py).
+- O [guia de configuração](CONFIGURATION.md) explica como definir logotipos, cores, perfis, cargos e ícones de redes sociais. Copie a pasta da [marca Waguri](brands/waguri/brand.json) dentro de `brands/` e dê outro nome à cópia.
+- Para **testar outra marca**, crie `brands/yourcompany/` e abra `/?marca=yourcompany`. Inicie o servidor com `BRAND=yourcompany` para tornar essa marca o padrão.
+- Para **verificar as alterações**, execute `npm test` com o ambiente virtual ativo. A [suíte de testes](tests/) verifica a implementação em Python. Para atualizar as capturas, siga as instruções de [tools/shots.py](tools/shots.py).
 
-[MIT license](LICENSE.md)
+[Licença MIT](LICENSE.md)
 
 <p align="center"><a href="https://waguri.dev/"><img src="docs/brand/waguri-mark.svg" alt="" width="17" height="19"></a> &nbsp;<sub>Desenvolvido por <a href="https://waguri.dev/">Waguri.dev</a></sub></p>
