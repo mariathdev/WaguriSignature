@@ -18,6 +18,15 @@ When a teammate joins, they can fill in a short form and download a PNG ready fo
 
 [![A generated Waguri signature in the desktop editor with dark mode enabled](docs/telas/02-previa.webp)](docs/telas/02-previa.webp)
 
+<details>
+<summary>Change the brand</summary>
+
+Start with the brand settings, then follow the renderer to see how the signature becomes a PNG.
+
+[Brand settings](app/brand.py) · [PNG renderer](app/render.py)
+
+</details>
+
 ## Getting started
 
 ```sh
@@ -80,4 +89,6 @@ The browser sends contact details to the running server. The example above binds
 - **Try a second brand** by opening `/?marca=yourcompany` after creating `brands/yourcompany/`. Set `BRAND=yourcompany` when starting the server to make it the default.
 - **Check your changes** with `npm test` while the virtual environment is active. The [test suite](tests/) exercises the Python implementation. To refresh the documentation images, follow the instructions in [tools/shots.py](tools/shots.py).
 
-[MIT license](LICENSE.md) · [Waguri](https://waguri.dev)
+[MIT license](LICENSE.md)
+
+<p align="center"><a href="https://waguri.dev/"><img src="docs/brand/waguri-mark.svg" alt="" width="17" height="19"></a> &nbsp;<sub>Desenvolvido por <a href="https://waguri.dev/">Waguri.dev</a></sub></p>
